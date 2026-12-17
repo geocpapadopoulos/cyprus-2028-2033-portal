@@ -116,9 +116,9 @@ ul.src{columns:2;font-size:14px}@media(max-width:700px){ul.src{columns:1}}
 @media(max-width:700px){nav.tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.tab{white-space:nowrap;flex:none}.mast h1{font-size:24px}}</style>
 </head>
 <body>
-<div class="banner" id="banner"></div>
-<header class="mast"><div class="mast-in"><div><div class="kicker">Σχέδιο εργασίας · Δοκιμαστική έκδοση</div><h1 id="t-title"></h1><p class="sub" id="t-sub"></p><div class="upd" id="t-upd"></div></div><div class="act"><button class="mbtn" id="b-print" type="button">Εκτύπωση</button></div></div></header>
-<nav class="tabs" aria-label="Ενότητες">
+<div class="banner" id="banner">Δοκιμαστική έκδοση εργασίας. Πρόσβαση μόνο για εξουσιοδοτημένους χρήστες.</div>
+<header class="mast"><div class="mast-in"><div><div class="kicker">Σχέδιο εργασίας · Δοκιμαστική έκδοση</div><h1 id="t-title">Σχέδιο Προγράμματος Διακυβέρνησης <span style="white-space:nowrap">2028-2033</span></h1><p class="sub" id="t-sub">Η Κύπρος της καθημερινότητας: μετρήσιμοι στόχοι, ορατά αποτελέσματα</p><div class="upd" id="t-upd"></div></div><div class="act"><button hidden class="mbtn" id="b-print" type="button">Εκτύπωση</button></div></div></header>
+<nav hidden class="tabs" aria-label="Ενότητες">
 <button class="tab" data-v="home" type="button">Επισκόπηση</button>
 <button class="tab" data-v="explore" type="button">Πυλώνες και άξονες</button>
 <button class="tab" data-v="kpis" type="button">Δείκτες απόδοσης</button>
@@ -144,7 +144,7 @@ ul.src{columns:2;font-size:14px}@media(max-width:700px){ul.src{columns:1}}
 function $(i){return document.getElementById(i)}function msg(t){$("msg").textContent=t}
 function boot(){sb.from("programme_content").select("payload").eq("id","v1").maybeSingle().then(function(r){
  if(r.error||!r.data){msg("Δεν υπάρχει πρόσβαση στο περιεχόμενο.");return}
- window.PROG=r.data.payload;$("gate").remove();document.querySelector("main").hidden=false;var s=document.createElement("script");s.textContent=APP;document.body.appendChild(s)})}
+ window.PROG=r.data.payload;$("gate").remove();document.querySelector("main").hidden=false;document.querySelector("nav.tabs").hidden=false;document.getElementById("b-print").hidden=false;var s=document.createElement("script");s.textContent=APP;document.body.appendChild(s)})}
 $("send").onclick=function(){email=$("em").value.trim().toLowerCase();sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false}}).then(function(r){if(r.error){msg("Η αποστολή δεν ήταν δυνατή ή το email δεν είναι εγκεκριμένο.");return}$("s1").hidden=true;$("s2").hidden=false;msg("")})};
 $("verify").onclick=function(){sb.auth.verifyOtp({email:email,token:$("code").value.replace(/\D/g,""),type:"email"}).then(function(r){if(r.error){msg("Μη έγκυρος ή ληγμένος κωδικός.");return}boot()})};
 sb.auth.getSession().then(function(r){if(r.data&&r.data.session)boot()});
